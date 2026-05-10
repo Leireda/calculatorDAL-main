@@ -30,3 +30,12 @@ jobs:
  
       - name: Compilación 
         run: ./gradlew compileJava --no-daemon
+
+      - name: Análisis estático de código
+        run: ./gradlew checkstyleMain --no-daemon
+
+      - name: Se sube el informe Checkstyle
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkstyle-report
+          path: build/reports/checkstyle
